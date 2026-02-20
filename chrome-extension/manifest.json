@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Video Text Capture",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "ui/popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["*://*.youtube.com/*"],
+    "js": ["content-script.js"],
+    "css": ["ui/overlay.css"]
+  }]
+}
